@@ -1,0 +1,1530 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>About Us — MetalKraft</title>
+
+    <!-- Remix icons (for menu icons) -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+      }
+      /* =========================
+       VARIABLES
+       ========================= */
+      @import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap");
+      :root {
+        --bg: #080809;
+        --bg-soft: #0f1113;
+        --text: #eee;
+        --muted: #9aa0a6;
+        --accent-text: #000;
+        --accent: #ffb000;
+        --accent-soft: #ffd18a;
+        --radius: 10px;
+        --header-bg: rgba(0, 0, 0, 0.4);
+        --card-bg: var(--bg-soft);
+        --footer-bg: #f4f5f6;
+        --accent-foreground: #120800;
+        /* layout */
+        --header-h: 92px;
+        --progress-h: 4px;
+        --page-max: 1400px;
+        --over-1: rgba(255, 255, 255, 0.7);
+        --over-2: rgba(255, 255, 255, 0.9);
+        --card-shadow: rgba(0, 0, 0, 0.45);
+      }
+
+      /* mobile header height */
+      @media (max-width: 980px) {
+        :root {
+          --header-h: 72px;
+        }
+      }
+
+      :root[data-theme="light"] {
+        --card-shadow: rgba(0, 0, 0, 0.08);
+        --bg: #f6f7f9;
+        --bg-soft: #ffffff;
+        --text: #0d0f12;
+        --accent-text: #fff;
+        --muted: #5f63686e;
+        --accent: #ffb000;
+        --accent-soft: #ffd18a;
+        --header-bg: rgba(255, 255, 255, 0.4);
+        --card-bg: #ffffff;
+        --footer-bg: #0b0d10;
+        --accent-foreground: #1a1207;
+        --over-1: rgba(0, 0, 0, 0.7);
+        --over-2: rgba(0, 0, 0, 0.9);
+      }
+
+      /* =========================
+       RESET + BASE
+       ========================= */
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        margin: 0;
+        font-family: "Montserrat", sans-serif;
+        font-optical-sizing: auto;
+        background: var(--bg);
+        color: var(--text);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        overflow-x: hidden;
+        transition: background 0.25s ease, color 0.25s ease;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      img {
+        max-width: 100%;
+        display: block;
+        height: auto;
+      }
+
+      /* =========================
+   FIXED HEADER + PROGRESS
+   ========================= */
+      header.site-header {
+        position: fixed;
+        inset: 0 0 auto 0;
+        height: var(--header-h);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 5%;
+        background: var(--header-bg);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+        z-index: 1200;
+        transition: background 0.25s ease, border-color 0.25s ease;
+      }
+      :root[data-theme="light"] header.site-header {
+        background: rgba(255, 255, 255, 0.6);
+        border-bottom-color: rgba(0, 0, 0, 0.06);
+      }
+
+      /* basic layout sizes */
+      .header-inner {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+
+      /* brand + nav */
+      .brand {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        text-decoration: none;
+        color: var(--text);
+        font-weight: 900;
+        transition: all 0.3s ease;
+      }
+      .brand:hover {
+        transform: scale(1.05);
+      }
+
+      .brand .logo {
+        width: clamp(42px, 8vw, 52px);
+        height: clamp(42px, 8vw, 52px);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--accent-foreground);
+        font-weight: 900;
+        transition: all 0.3s ease;
+        overflow: hidden;
+      }
+      .logo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .brand .title {
+        font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+      }
+
+      nav.main-nav {
+        display: flex;
+        gap: clamp(12px, 2vw, 18px);
+        align-items: center;
+      }
+      nav.main-nav a {
+        opacity: 1;
+        color: var(--text);
+        text-decoration: none;
+        padding: 8px 10px;
+        border-radius: 10px;
+        font-weight: 600;
+        position: relative;
+        transition: all 0.25s ease;
+        font-size: clamp(0.85rem, 1.8vw, 1rem);
+      }
+      nav.main-nav a::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 0;
+        height: 100%;
+        background: rgba(255, 255, 255, 0.03);
+        border-radius: 10px;
+        transition: width 0.25s ease;
+      }
+      nav.main-nav a:hover::before {
+        width: 100%;
+      }
+
+      .cta-quote {
+        background: var(--accent) !important;
+        color: var(--accent-foreground) !important;
+        padding: 10px 14px;
+        border-radius: 14px;
+        font-weight: 800;
+        box-shadow: 0 4px 15px rgba(208, 137, 46, 0.25);
+      }
+
+      /* header icon (menu) */
+      .header-inner i {
+        display: none;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        color: var(--text);
+        z-index: 1001;
+        font-size: 2rem;
+        position: relative;
+      }
+      .header-inner i:hover {
+        color: var(--accent);
+        transform: scale(1.1);
+      }
+
+      /* ========== MOBILE MENU (menuBar) ========== */
+      .menuBar {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 100%;
+        height: 100vh;
+        backdrop-filter: blur(10px);
+        padding: 120px 40px 40px 40px;
+        display: none;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: center;
+        z-index: 9999;
+        color: var(--text);
+        overflow-y: auto;
+      }
+      .menuBar nav {
+        display: flex;
+        flex-direction: column;
+        gap: 25px;
+        width: 100%;
+        max-width: 320px;
+        align-items: center;
+      }
+      .menuBar a {
+        color: var(--text);
+        font-size: 1.5rem;
+        text-decoration: none;
+        font-weight: 600;
+        padding: 18px 25px;
+        border-radius: 12px;
+        transition: all 0.3s ease;
+        transform: translateX(50px);
+        opacity: 0;
+        text-align: center;
+        width: 100%;
+        border: 2px solid transparent;
+        background: rgba(255, 255, 255, 0.02);
+      }
+      .menuBar a:hover {
+        color: var(--accent) !important;
+        background: rgba(255, 255, 255, 0.08);
+        border-color: var(--accent);
+        transform: translateX(0) scale(1.05);
+      }
+      .menuBar .cta-quote {
+        background: var(--accent) !important;
+        color: var(--accent-foreground) !important;
+        border-color: var(--accent);
+      }
+      .menuBar .cta-quote:hover {
+        background: var(--accent-soft) !important;
+      }
+
+      /* close icon */
+      #closeMenu {
+        position: absolute;
+        top: 30px;
+        right: 30px;
+        font-size: 2.5rem;
+        color: var(--text);
+        cursor: pointer;
+        z-index: 10001;
+        transition: all 0.3s ease;
+        background: rgba(255, 255, 255, 0.06);
+        border-radius: 50%;
+        width: 50px;
+        height: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      #closeMenu:hover {
+        color: var(--accent);
+        transform: rotate(90deg);
+        background: rgba(255, 255, 255, 0.12);
+      }
+
+      /* =========================
+   PROGRESS BAR
+   ========================= */
+      #progressWrap {
+        position: fixed;
+        top: var(--header-h);
+        left: 0;
+        right: 0;
+        height: var(--progress-h);
+        background: rgba(255, 255, 255, 0.03);
+        z-index: 1100;
+      }
+      #progressBar {
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(90deg, var(--accent), var(--accent-soft));
+        transition: width 0.12s linear;
+      }
+
+      /* give sections anchor-friendly offset */
+      section {
+        scroll-margin-top: calc(var(--header-h) + var(--progress-h) + 12px);
+      }
+
+      /* =========================
+   MAIN LAYOUT
+   ========================= */
+      #main {
+        padding-top: calc(var(--header-h) + var(--progress-h));
+        min-height: 100vh;
+      }
+      .page-inner {
+        max-width: var(--page-max);
+        margin: 0 auto;
+        padding: clamp(1.5rem, 5vw, 3.2rem) clamp(16px, 5vw, 20px) 0;
+      }
+
+      /* ===== PAGE1 (top + image) ===== */
+      .page1 .top {
+        display: grid;
+        grid-template-columns: minmax(160px, 220px) 1fr;
+        gap: clamp(20px, 4vw, 48px);
+        align-items: start;
+        width: 100%;
+      }
+
+      .sidebar {
+        padding-top: 6px;
+      }
+      .sidebar nav ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .sidebar a {
+        font-weight: 600;
+        color: var(--text);
+        opacity: 0.95;
+        font-size: clamp(0.9rem, 2vw, 1rem);
+      }
+      .sidebar a:hover {
+        color: var(--muted);
+      }
+
+      .content h1 {
+        font-size: clamp(28px, 6vw, 44px);
+        font-weight: 900;
+        text-transform: uppercase;
+        margin: 0 0 0.6rem 0;
+        letter-spacing: 0.01em;
+        color: var(--text);
+      }
+      .content p {
+        color: var(--muted);
+        margin-bottom: 1rem;
+        max-width: 64ch;
+        font-size: clamp(1rem, 2.5vw, 1.5rem);
+        line-height: 1.6;
+      }
+
+      .page1 .bottom {
+        margin-top: 2.2rem;
+      }
+      .image-wrap {
+        width: 100%;
+        height: clamp(220px, 25vw, 420px);
+        overflow: hidden;
+        border-radius: var(--radius);
+        box-shadow: 0 10px 30px var(--card-shadow);
+      }
+      .image-wrap img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+      }
+
+      /* =========================
+   TEAM SECTION (page2)
+   ========================= */
+      .team-section {
+        padding: clamp(48px, 6vw, 80px) 0;
+      }
+
+      .team-grid {
+        display: grid;
+        grid-template-columns: minmax(240px, 1fr) minmax(280px, 1.2fr);
+        grid-template-areas:
+          "quote hero"
+          "team-info team-info";
+        gap: clamp(20px, 4vw, 48px);
+        align-items: start;
+        width: 100%;
+      }
+
+      .team-quote {
+        position: relative;
+        grid-area: quote;
+        align-self: start;
+      }
+
+      .team-hero {
+        grid-area: hero;
+        width: 100%;
+        /* REDUCED HEIGHT - this is the main change you requested */
+        height: clamp(200px, 20vw, 280px);
+        overflow: hidden;
+        border-radius: var(--radius);
+      }
+
+      .team-hero img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+      }
+
+      .team-quote p {
+        font-style: italic;
+        font-size: clamp(1.2rem, 2.2vw, 2.8rem);
+        color: var(--text);
+        position: relative;
+        padding: clamp(2rem, 4vw, 3rem) clamp(1.5rem, 3vw, 2rem);
+
+        border-radius: 12px;
+        margin-bottom: 1rem;
+        line-height: 1.4;
+      }
+
+      .team-quote p::before {
+        content: "";
+        position: absolute;
+        left: 1rem;
+        top: 1rem;
+        width: clamp(30px, 5vw, 40px);
+        height: clamp(30px, 5vw, 40px);
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23888'%3E%3Cpath d='M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h4v10h-10z'/%3E%3C/svg%3E");
+        opacity: 0.25;
+        background-size: contain;
+        background-repeat: no-repeat;
+      }
+
+      .team-quote p::after {
+        content: "";
+        position: absolute;
+        right: 2.5rem;
+        bottom: 1rem;
+        width: clamp(30px, 5vw, 40px);
+        height: clamp(30px, 5vw, 40px);
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23888'%3E%3Cpath d='M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h4v10h-10z'/%3E%3C/svg%3E");
+        opacity: 0.25;
+        background-size: contain;
+        background-repeat: no-repeat;
+        rotate: 180deg;
+      }
+
+      .team-quote cite {
+        display: block;
+        color: var(--muted);
+        font-size: clamp(0.85rem, 1.5vw, 0.95rem);
+        position: relative;
+        padding: clamp(-0.2rem, 0.5vw, 1rem) clamp(1.5rem, 3vw, 2rem);
+        font-weight: 500;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+        opacity: 0.8;
+        margin-left: 10px;
+      }
+
+      .team-quote cite::before {
+        content: "— ";
+        color: var(--muted);
+        opacity: 0.6;
+      }
+
+      /* Hover effects for better interaction */
+      .team-quote:hover p::before,
+      .team-quote:hover p::after {
+        opacity: 0.4;
+        transform: scale(1.05);
+        transition: all 0.3s ease;
+      }
+
+      .team-quote:hover cite {
+        opacity: 1;
+        border-left-color: var(--text);
+        transition: all 0.3s ease;
+      }
+
+      .team-info {
+        grid-area: team-info;
+        display: grid;
+        grid-template-columns: minmax(200px, 1fr) minmax(300px, 1.5fr);
+        grid-template-areas:
+          "heading description"
+          "portraits portraits";
+        gap: clamp(20px, 3vw, 32px);
+        margin-top: 20px;
+      }
+
+      .team-heading {
+        grid-area: heading;
+        align-self: start;
+      }
+
+      .meet-team-title {
+        font-size: clamp(28px, 5vw, 48px);
+        font-weight: 900;
+        text-transform: uppercase;
+        margin: 0;
+        color: var(--text);
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+        padding: 0 120px;
+      }
+
+      .team-description {
+        grid-area: description;
+        align-self: start;
+      }
+
+      .team-description p {
+        color: var(--muted);
+        font-size: clamp(1rem, 1.6vw, 1.2rem);
+        line-height: 1.6;
+        margin: 0;
+      }
+
+      .team-portraits-row {
+        grid-area: portraits;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+        gap: var(--spacing-lg);
+        margin-top: var(--spacing-md);
+        justify-content: center;
+      }
+
+      .portrait-card {
+        position: relative;
+        overflow: hidden;
+        border-radius: var(--radius);
+        box-shadow: 0 8px 26px var(--card-shadow);
+        transition: all 0.3s ease;
+        aspect-ratio: 3 / 4;
+        max-width: 280px;
+        justify-self: center;
+      }
+
+      .portrait-card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        display: block;
+        transition: transform 0.4s ease;
+      }
+
+      .portrait-card:hover {
+        transform: translateY(-4px);
+      }
+      .portrait-card:hover .portrait-overlay {
+        display: inline;
+      }
+
+      .portrait-overlay {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: linear-gradient(
+          transparent 0%,
+          rgba(0, 0, 0, 0.7) 60%,
+          rgba(0, 0, 0, 0.95) 100%
+        );
+        padding: 24px 20px 18px;
+        /* Start hidden below the container */
+        transform: translateY(100%);
+        opacity: 0;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      /* Show overlay on hover */
+      .portrait-card:hover .portrait-overlay {
+        transform: translateY(0);
+        opacity: 1;
+      }
+
+      /* Add subtle zoom effect to image */
+      .portrait-card:hover img {
+        transform: scale(1.05);
+      }
+      .portrait-overlay h3 {
+        font-size: 1.2rem;
+        font-weight: 700;
+        margin: 0 0 6px 0;
+        color: #ffffff;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        transform: translateY(10px);
+        transition: transform 0.3s ease 0.1s;
+      }
+
+      .portrait-overlay p {
+        font-size: 0.95rem;
+        margin: 0;
+        color: var(--accent);
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        transform: translateY(10px);
+        transition: transform 0.3s ease 0.15s;
+      }
+
+      /* Animate text on hover */
+      .portrait-card:hover .portrait-overlay h3,
+      .portrait-card:hover .portrait-overlay p {
+        transform: translateY(0);
+      }
+      @media (max-width: 768px) {
+        .team-portraits-row {
+          grid-template-columns: 1fr 1fr;
+          gap: clamp(12px, 3vw, 16px);
+        }
+      }
+
+      @media (max-width: 480px) {
+        .team-portraits-row {
+          max-width: 300px;
+          margin: 0 auto;
+        }
+
+        .portrait-card img {
+          height: clamp(280px, 40vw, 350px);
+        }
+      }
+      #colon1,
+      #colon2 {
+        position: absolute;
+        width: clamp(30px, 4vw, 50px);
+        height: clamp(30px, 4vw, 50px);
+        opacity: 0.4;
+        transition: all 0.3s ease;
+        filter: grayscale(1) brightness(0.7);
+      }
+
+      #colon1 {
+        left: -3%;
+        top: -5%;
+        transform: rotate(-10deg);
+      }
+
+      #colon2 {
+        right: -3%;
+        bottom: -5%;
+        transform: rotate(10deg);
+      }
+
+      .team-quote:hover #colon1,
+      .team-quote:hover #colon2 {
+        opacity: 0.6;
+        transform: scale(1.1) rotate(0deg);
+      }
+
+      .svc-section {
+        padding-top: clamp(40px, 8vw, 80px);
+      }
+      .svc-container {
+        max-width: 1600px;
+        margin: 0 auto;
+        padding: 0 clamp(16px, 4vw, 24px);
+      }
+      .svc-cta-band {
+        background: linear-gradient(
+          180deg,
+          rgba(208, 137, 46, 0.14),
+          rgba(208, 137, 46, 0.06)
+        );
+        border: 1px solid rgba(208, 137, 46, 0.25);
+        padding: clamp(20px, 4vw, 32px);
+        border-radius: 22px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        text-align: center;
+      }
+      .svc-cta-band h3 {
+        margin: 0;
+        font-weight: 800;
+        color: var(--accent);
+        font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+      }
+      .svc-cta-actions {
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        border-radius: 999px;
+        padding: clamp(0.6rem, 2vw, 0.8rem) clamp(0.9rem, 2.5vw, 1.1rem);
+        font-weight: 800;
+        text-decoration: none;
+        font-size: clamp(0.9rem, 1.8vw, 1rem);
+        transition: all 0.3s ease;
+      }
+      .btn-primary {
+        background: var(--accent);
+        color: var(--accent-foreground);
+      }
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(255, 176, 0, 0.3);
+      }
+      .btn-ghost {
+        background: rgba(255, 255, 255, 0.06);
+        color: var(--text);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      /* footer */
+      .footer {
+        background: var(--footer-bg);
+        color: var(--bg-soft);
+        transition: background 0.25s ease, color 0.25s ease;
+        margin-top: clamp(40px, 8vw, 80px);
+      }
+      .footer-container {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 0 16px;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .footer-bottom {
+        text-align: center;
+        font-size: clamp(0.8rem, 1.8vw, 1rem);
+        color: var(--bg-soft);
+        padding: 20px;
+        margin-top: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      /* =========================
+       THEME TOGGLE
+       ========================= */
+      .theme-toggle {
+        position: fixed;
+        right: 20px;
+        bottom: 20px;
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--bg-soft);
+        color: var(--text);
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+        cursor: pointer;
+        z-index: 1205;
+        border: 0;
+        transition: all 0.3s ease;
+      }
+
+      .theme-toggle:hover {
+        transform: scale(1.1);
+      }
+
+      /* =========================
+       RESPONSIVE BREAKPOINTS
+       ========================= */
+
+      /* Large tablets and small desktops */
+      @media (max-width: 1200px) {
+        .team-grid {
+          grid-template-columns: 1fr 1fr;
+          gap: clamp(16px, 3vw, 32px);
+        }
+
+        .team-info {
+          grid-template-columns: 1fr;
+          grid-template-areas:
+            "heading"
+            "description"
+            "portraits";
+        }
+      }
+
+      /* Tablets */
+      @media (max-width: 980px) {
+        nav.main-nav {
+          display: none;
+        }
+        .header-inner i {
+          display: inline-block;
+        }
+
+        .page1 .top {
+          grid-template-columns: minmax(140px, 180px) 1fr;
+          gap: clamp(16px, 3vw, 24px);
+        }
+
+        .team-grid {
+          grid-template-columns: 1fr;
+          grid-template-areas:
+            "quote"
+            "hero"
+            "team-info";
+          gap: clamp(16px, 4vw, 24px);
+        }
+
+        .team-hero {
+          height: clamp(180px, 25vw, 240px);
+        }
+      }
+
+      /* Mobile landscape and small tablets */
+      @media (max-width: 768px) {
+        .page1 .top {
+          grid-template-columns: 1fr;
+          gap: 18px;
+        }
+        .sidebar {
+          order: 0;
+          width: 100%;
+          display: flex;
+          justify-content: center;
+          padding-top: 0;
+        }
+        .sidebar nav ul {
+          flex-direction: row;
+          gap: clamp(12px, 4vw, 18px);
+          flex-wrap: wrap;
+          justify-content: center;
+        }
+
+        .page-inner {
+          padding: clamp(1.5rem, 4vw, 2rem) clamp(12px, 4vw, 16px) 0;
+        }
+
+        .image-wrap {
+          height: clamp(200px, 30vw, 280px);
+        }
+
+        .team-hero {
+          height: clamp(160px, 22vw, 200px);
+        }
+
+        .svc-cta-band {
+          flex-direction: column;
+          text-align: center;
+          gap: 12px;
+        }
+
+        .footer-bottom {
+          flex-direction: column;
+          gap: 8px;
+        }
+      }
+
+      /* Mobile portrait */
+      @media (max-width: 480px) {
+        .sidebar nav ul {
+          flex-direction: column;
+          gap: 10px;
+        }
+
+        .brand .title {
+          font-size: 0.9rem;
+        }
+
+        .team-quote p {
+          padding: 1.5rem 1rem;
+        }
+
+        .team-quote p::before,
+        .team-quote p::after {
+          width: 25px;
+          height: 25px;
+        }
+
+        .team-quote p::before {
+          left: 0.5rem;
+          top: 0.5rem;
+        }
+
+        .team-quote p::after {
+          right: 0.5rem;
+          bottom: 0.5rem;
+        }
+
+        .team-quote cite {
+          padding: 0.6rem 1rem;
+          font-size: 0.8rem;
+        }
+
+        .btn {
+          width: 100%;
+          max-width: 200px;
+          justify-content: center;
+        }
+      }
+
+      /* Extra small devices */
+      @media (max-width: 320px) {
+        .page-inner {
+          padding: 1rem 8px 0;
+        }
+
+        .brand .logo {
+          width: 38px;
+          height: 38px;
+        }
+
+        .brand .title {
+          font-size: 0.8rem;
+        }
+
+        .content h1 {
+          font-size: 24px;
+        }
+
+        .content p {
+          font-size: 0.9rem;
+        }
+
+        .meet-team-title {
+          font-size: 24px;
+        }
+
+        .team-description p {
+          font-size: 0.9rem;
+        }
+
+        .svc-cta-band h3 {
+          font-size: 1rem;
+        }
+      }
+.call{
+    position: fixed;
+  right: 20px;
+  bottom: 86px;
+  z-index: 4000;
+  width: 56px;
+  height: 56px;
+  display: flex;
+  flex-direction: column;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--card-bg);
+  color: var(--accent);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 25px rgba(2, 6, 12, 0.3);
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  text-decoration: none;
+}
+.plugin {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 4000;
+  width: 56px;
+  height: 125px;
+  display: flex;
+  flex-direction: column;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--card-bg);
+  color: var(--accent);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 25px rgba(2, 6, 12, 0.3);
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+      /* Print styles */
+      @media print {
+        .theme-toggle,
+        .menuBar,
+        #progressWrap,
+        header.site-header {
+          display: none !important;
+        }
+
+        #main {
+          padding-top: 0;
+        }
+
+        body {
+          background: white;
+          color: black;
+        }
+
+        .team-hero,
+        .image-wrap,
+        .portrait-card {
+          box-shadow: none;
+          border: 1px solid #ddd;
+        }
+      }
+
+      /* High contrast mode */
+      @media (prefers-contrast: high) {
+        :root {
+          --bg: #000000;
+          --text: #ffffff;
+          --muted: #cccccc;
+          --accent: #ffff00;
+        }
+
+        .team-quote p,
+        .team-quote cite {
+          border: 2px solid var(--text);
+        }
+      }
+
+      /* Reduced motion */
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+
+        .brand:hover,
+        .portrait-card:hover,
+        .btn:hover {
+          transform: none;
+        }
+      }
+
+      /* Dark mode preference */
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #080809;
+          --bg-soft: #0f1113;
+          --text: #eee;
+          --muted: #9aa0a6;
+        }
+      }
+
+      /* Light mode preference */
+      @media (prefers-color-scheme: light) {
+        :root {
+          --bg: #f6f7f9;
+          --bg-soft: #ffffff;
+          --text: #0d0f12;
+          --muted: #5f63686e;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- HEADER -->
+    <header class="site-header" role="banner">
+      <div class="header-inner">
+        <a aria-label='MetalKraft' class='brand' href='./index.html'>
+          <div class="logo"><img src="./Assets/metalkraft.png" alt="" /></div>
+          <div class="title">
+            METAL<span style="color: var(--accent)">KRAFT</span>
+          </div>
+        </a>
+
+        <nav class="main-nav" role="navigation" aria-label="Main navigation">
+          <a class='nav-link' href='./index.html'>Home</a>
+          <a class='nav-link' href='./service.html'>Services</a>
+          <a class='nav-link' href='./our-work.html'>Our Work</a>
+          <a class="cta-quote nav-link icon" href="./contact.html"
+            ><i class="ri-phone-line icon"></i>Contact</a
+          >
+        </nav>
+
+        <!-- menu icon (mobile) -->
+        <i id="menu" class="ri-menu-3-line" aria-hidden="true"></i>
+      </div>
+    </header>
+
+    <!-- mobile menu overlay (hidden initially) -->
+    <div id="menuBar" class="menuBar" aria-hidden="true">
+      <i id="closeMenu" class="ri-close-line" aria-label="Close menu"></i>
+      <nav>
+        <a class='nav-link' href='./index.html'>Home</a>
+        <a class='nav-link' href='./service.html'>Services</a>
+        <a class='nav-link' href='./our-work.html'>Our Work</a>
+        <a class="cta-quote nav-link icon" href="./contact.html"
+          ><i class="ri-phone-line icon"></i>Contact</a
+        >
+      </nav>
+    </div>
+
+    <!-- PROGRESS -->
+    <div id="progressWrap"><div id="progressBar" aria-hidden="true"></div></div>
+
+    <!-- MAIN -->
+    <main id="main">
+      <div class="page-inner">
+        <!-- PAGE 1 -->
+        <section id="page1" class="page1">
+          <div class="top">
+            <aside class="sidebar" aria-label="Page links">
+              <nav>
+                <ul>
+                  <li><a href="#page1">About us.</a></li>
+                  <li><a href="#page3">Our team.</a></li>
+                </ul>
+              </nav>
+            </aside>
+
+            <article class="content">
+              <h1>ABOUT US.</h1>
+              <p id="ta1">
+                At Metal Kraft, we take pride in being a family-driven company
+                rooted in hard work, dedication, and true craftsmanship. What
+                began with the vision of our grandfather, carried forward by our
+                uncle, and now led by the next generation, has grown into a
+                trusted name in metal door solutions.
+              </p>
+              <p id="ta2">
+                In just 5 years, we've built a reputation for delivering
+                exceptional results, taking on complex and high-profile projects
+                with precision and reliability. From durability to security and
+                functionality, our wide range of door solutions is designed to
+                meet the toughest demands across industries.
+              </p>
+            </article>
+          </div>
+          <!-- /.top -->
+
+          <div class="bottom">
+            <div class="image-wrap" aria-hidden="true">
+              <img src="./Assets/am.jpg" alt="Team working" loading="lazy" />
+            </div>
+          </div>
+        </section>
+
+        <!-- PAGE 2 - TEAM -->
+        <section id="page2" class="team-section">
+          <div class="team-grid">
+            <div class="team-quote">
+              <p>
+                &nbsp; &nbsp; &nbsp; &nbsp; Strength isn't just in steel, <br />
+                &nbsp; &nbsp; &nbsp; &nbsp; it's in the hands that shape <br>
+                &nbsp; &nbsp; &nbsp; &nbsp; it.
+                <cite>Metal Kraft</cite>
+              </p>
+            </div>
+
+            <div class="team-hero">
+              <img
+                src="./Assets/ap.jpg"
+                alt="Craftsman at work"
+                loading="lazy"
+              />
+            </div>
+
+            <div id="page3" class="team-info">
+              <div class="team-heading">
+                <h2 class="meet-team-title">MEET THE<br />TEAM</h2>
+              </div>
+              <div class="team-description">
+                <p id="ta">
+                  Abhishek Tiwari, a natural innovator, blends traditional
+                  techniques with modern technology to deliver products and
+                  expertise. His strong collaboration with vendors and workers
+                  coupled with a keen eye for detail, allows Metal Kraft to
+                  build a solid reputation for delivering custom, high-quality
+                  fabrication solutions across industries.
+                </p>
+              </div>
+              <div class="team-portraits-row">
+                <div class="portrait-card">
+                  <img
+                    src="./Assets/abhishek-Recovered.jpg"
+                    alt="Abhishek Tiwari"
+                    loading="lazy"
+                  />
+                  <div class="portrait-overlay">
+                    <h3>Abhishek Tiwari</h3>
+                    <p>Designation</p>
+                  </div>
+                </div>
+                <div class="portrait-card">
+                  <img
+                    src="./Assets/abhishek-Recovered.jpg"
+                    alt="Team Member"
+                    loading="lazy"
+                  />
+                  <div class="portrait-overlay">
+                    <h3>Team Member</h3>
+                    <p>Designation</p>
+                  </div>
+                </div>
+                   <div class="portrait-card">
+                  <img
+                    src="./Assets/abhishek-Recovered.jpg"
+                    alt="Abhishek Tiwari"
+                    loading="lazy"
+                  />
+                  <div class="portrait-overlay">
+                    <h3>Abhishek Tiwari</h3>
+                    <p>Designation</p>
+                  </div>
+                </div>
+                <div class="portrait-card">
+                  <img
+                    src="./Assets/abhishek-Recovered.jpg"
+                    alt="Team Member"
+                    loading="lazy"
+                  />
+                  <div class="portrait-overlay">
+                    <h3>Team Member</h3>
+                    <p>Designation</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="svc-section" id="cta">
+          <div class="svc-container">
+            <div class="svc-cta-band">
+              <h3>Looking for reliable metal solutions?</h3>
+              <div class="svc-cta-actions">
+                <a class='btn btn-primary' href='./contact.html'> Get Quote</a>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <footer class="footer">
+        <div class="footer-bottom">
+          <h4>Visit us in Dombivli, Open Mon-Fri, 9:00 AM - 5:00 PM</h4>
+          <h4>© <span id="year"></span> MetalKraft. All rights reserved.</h4>
+        </div>
+      </footer>
+      <!-- /.page-inner -->
+    </main>
+
+    <!-- THEME BUTTON -->
+       <div class="plugin">
+            <a
+      class="call"
+      aria-pressed="false"
+      aria-label="Toggle theme"
+      title="Toggle theme"href="tel:+919935380579"
+    >
+          <i class="ri-phone-line"></i>
+     </a>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+      🌙
+    </button>
+     </div>
+
+    <!-- GSAP (for menu timeline) -->
+    <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.35/dist/lenis.min.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <!-- Lenis (smooth scrolling) -->
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <script>
+      // Small DOM helpers (used by mobile menu code)
+      const $ = (sel, ctx = document) => ctx.querySelector(sel);
+      const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
+     
+
+        // Helper to compute header/progress offset (matches your scroll-margin-top)
+        const getOffset = () => {
+          const cs = getComputedStyle(document.documentElement);
+          const h = parseInt(cs.getPropertyValue("--header-h")) || 0;
+          const p = parseInt(cs.getPropertyValue("--progress-h")) || 0;
+          return h + p + 12; // same padding you used for scroll-margin-top
+        };
+
+        // Smooth scrolling for same-page anchor links
+        document.querySelectorAll('a[href^="#"]').forEach((a) => {
+          a.addEventListener("click", (e) => {
+            const id = a.getAttribute("href");
+            if (!id || id === "#") return;
+            const target = document.querySelector(id);
+            if (!target) return;
+
+            e.preventDefault();
+            const opts = { offset: -getOffset(), duration: 1 };
+
+            // If mobile menu is open, close it and then scroll
+            if (window.menuTL && menuTL.progress() > 0 && !menuTL.reversed()) {
+              const onReverseDone = () => {
+                lenis.scrollTo(target, opts);
+                menuTL.eventCallback("onReverseComplete", null);
+              };
+              menuTL.eventCallback("onReverseComplete", onReverseDone);
+              closeMobileMenu();
+            } else {
+              lenis.scrollTo(target, opts);
+            }
+          });
+        });
+
+        // If the page loads with a hash, align it correctly beneath the fixed header
+        if (location.hash) {
+          const t = document.querySelector(location.hash);
+          if (t)
+            requestAnimationFrame(() =>
+              lenis.scrollTo(t, { offset: -getOffset(), immediate: true })
+            );
+        }
+      // ---------- progress bar ----------
+      (function () {
+        const bar = document.getElementById("progressBar");
+        function update() {
+          const doc = document.documentElement;
+          const scrolled =
+            doc.scrollTop / (doc.scrollHeight - doc.clientHeight) || 0;
+          bar.style.width = scrolled * 100 + "%";
+        }
+        document.addEventListener("scroll", update, { passive: true });
+        update();
+      })();
+
+      function initTextAnimation() {
+        const textElement = document.querySelector("#ta");
+        if (!textElement) return;
+
+        // Split text into spans
+        let clutter = "";
+        textElement.textContent.split("").forEach(function (char) {
+          clutter += `<span style="color: var(--muted)">${char}</span>`;
+        });
+        textElement.innerHTML = clutter;
+
+        // Animate the spans on scroll
+        gsap.to("#ta span", {
+          scrollTrigger: {
+            trigger: "#ta",
+            start: "top 80%",
+            end: "bottom 60%",
+            scrub: 2,
+            toggleActions: "play none none reverse",
+          },
+          stagger: 0.02,
+          color: "var(--text)",
+          ease: "none",
+        });
+      }
+
+      // ---------- theme toggle ----------
+      (function () {
+        const btn = document.getElementById("themeToggle");
+        function setTheme(t) {
+          document.documentElement.dataset.theme = t;
+          localStorage.setItem("mk-theme", t);
+          btn.textContent = t === "light" ? "🌙" : "☀️";
+        }
+        const saved = localStorage.getItem("mk-theme");
+        if (saved) setTheme(saved);
+        else {
+          const prefersLight =
+            window.matchMedia &&
+            window.matchMedia("(prefers-color-scheme: light)").matches;
+          setTheme(prefersLight ? "light" : "dark");
+        }
+        btn.addEventListener("click", () => {
+          const current = document.documentElement.dataset.theme;
+          setTheme(current === "light" ? "dark" : "light");
+        });
+      })();
+
+      // ---------- MOBILE MENU (GSAP timeline) ----------
+      let menuTL;
+      let storedScrollY = 0;
+
+      function lockScroll() {
+        storedScrollY = window.scrollY;
+        document.body.style.position = "fixed";
+        document.body.style.top = `-${storedScrollY}px`;
+        document.body.style.width = "100%";
+        if (typeof lenis !== "undefined" && lenis) lenis.stop();
+      }
+
+      function unlockScroll() {
+        document.body.style.position = "";
+        document.body.style.top = "";
+        document.body.style.width = "";
+        window.scrollTo(0, storedScrollY);
+        if (typeof lenis !== "undefined" && lenis) lenis.start();
+      }
+
+      function closeMobileMenu() {
+        if (menuTL && menuTL.progress() > 0 && !menuTL.reversed()) {
+          menuTL.reverse();
+        }
+      }
+
+      function initMobileMenu() {
+        const menuBtn = $("#menu");
+        const menuBar = $("#menuBar");
+        const closeBtn = $("#closeMenu");
+        if (!menuBtn || !menuBar || !closeBtn) return;
+
+        gsap.set(menuBar, {
+          right: "-100%",
+          opacity: 0,
+          display: "none",
+          pointerEvents: "none",
+        });
+        gsap.set(menuBar.querySelectorAll("a"), { opacity: 0, x: 30 });
+
+        menuTL = gsap
+          .timeline({ paused: true, defaults: { ease: "power3.out" } })
+          .set(menuBar, { display: "flex", pointerEvents: "auto" })
+          .to(menuBar, { right: 0, opacity: 1, duration: 0.5 })
+          .to(
+            menuBar.querySelectorAll("a"),
+            { opacity: 1, x: 0, duration: 0.4, stagger: 0.08 },
+            "-=0.25"
+          );
+
+        menuBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          lockScroll();
+          menuTL.play();
+        });
+
+        closeBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          closeMobileMenu();
+        });
+
+        menuBar.addEventListener("click", (e) => {
+          if (e.target === menuBar) closeMobileMenu();
+        });
+
+        $$("#menuBar a").forEach((a) => {
+          a.addEventListener("click", () => closeMobileMenu());
+        });
+
+        menuTL.eventCallback("onReverseComplete", () => {
+          gsap.set(menuBar, { display: "none", pointerEvents: "none" });
+          unlockScroll();
+        });
+      }
+
+      // Set current year in footer
+      document.addEventListener("DOMContentLoaded", () => {
+        const yearElement = document.getElementById("year");
+        if (yearElement) {
+          yearElement.textContent = new Date().getFullYear();
+        }
+
+        initTextAnimation();
+        if (window.gsap) initMobileMenu();
+        // Accessibility: close menu on Escape if open
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") closeMobileMenu();
+        });
+      });
+
+      /* Prevent missing function error (keeps old scripts safe) */
+      function initServicesScroll() {}
+
+      // Performance optimization: Intersection Observer for images
+      if ("IntersectionObserver" in window) {
+        const imageObserver = new IntersectionObserver((entries, observer) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const img = entry.target;
+              if (img.dataset.src) {
+                img.src = img.dataset.src;
+                img.removeAttribute("data-src");
+              }
+              observer.unobserve(img);
+            }
+          });
+        });
+
+        document.querySelectorAll("img[data-src]").forEach((img) => {
+          imageObserver.observe(img);
+        });
+      }
+    </script>
+  </body>
+</html>
